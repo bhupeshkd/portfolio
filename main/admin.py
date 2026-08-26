@@ -206,12 +206,17 @@ class ContactMessageAdmin(admin.ModelAdmin):
     def status_badge(self, obj):
         if obj.is_read:
             return format_html(
-                '<span style="background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">✓ Read</span>'
+                '<span style="background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">{}</span>',
+                '✓ Read'
             )
+
         return format_html(
-            '<span style="background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">● New</span>'
+            '<span style="background: #fef3c7; color: #92400e; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">{}</span>',
+            '● New'
         )
+
     status_badge.short_description = 'Status'
+
 
     @admin.action(description='Mark as read')
     def mark_as_read(self, request, queryset):
