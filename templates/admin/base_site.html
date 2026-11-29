@@ -5,6 +5,241 @@
 {% block extrastyle %}
 <style>
     :root {
+        --bg-canvas: #0b0e14;
+        --bg-surface: #121620;
+        --bg-surface-elevated: #181d2b;
+        --border-subtle: #232a3b;
+        --text-primary: #f1f5f9;
+        --text-muted: #94a3b8;
+        --accent-indigo: #6366f1;
+        --accent-indigo-hover: #4f46e5;
+        --accent-emerald: #10b981;
+        --accent-emerald-hover: #059669;
+        --accent-amber: #f59e0b;
+        --accent-rose: #ef4444;
+    }
+
+    html, body, #container, #main {
+        background-color: var(--bg-canvas) !important;
+        color: var(--text-primary);
+    }
+
+    /* Top header bar */
+    #header {
+        background: var(--bg-surface) !important;
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 12px 24px;
+        min-height: auto;
+    }
+    #branding h1,
+    #branding h1 a:link,
+    #branding h1 a:visited {
+        color: var(--text-primary) !important;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    #user-tools {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+    #user-tools a {
+        color: #c7d2fe !important;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    #user-tools a:hover {
+        color: #ffffff !important;
+        text-decoration: underline;
+    }
+
+    /* Breadcrumbs */
+    div.breadcrumbs {
+        background: var(--bg-surface-elevated) !important;
+        border-bottom: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        padding: 10px 24px;
+        font-size: 12px;
+    }
+    div.breadcrumbs a {
+        color: #a5b4fc !important;
+    }
+
+    /* Cards & module containers */
+    .module {
+        background: var(--bg-surface) !important;
+        border: 1px solid var(--border-subtle) !important;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: none !important;
+    }
+    .module h2,
+    .module caption,
+    .inline-group h2 {
+        background: var(--bg-surface-elevated) !important;
+        color: var(--text-primary) !important;
+        border-bottom: 1px solid var(--border-subtle);
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 12px 16px;
+    }
+    .module table {
+        background: transparent !important;
+    }
+    .module table th,
+    .module table td {
+        border-bottom: 1px solid rgba(35, 42, 59, 0.7) !important;
+        color: var(--text-primary);
+    }
+    .module table tr:last-child th,
+    .module table tr:last-child td {
+        border-bottom: none !important;
+    }
+
+    /* Buttons */
+    .button,
+    input[type=submit],
+    input[type=button],
+    .submit-row input,
+    a.button {
+        background: var(--accent-indigo) !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .button:hover,
+    input[type=submit]:hover,
+    input[type=button]:hover,
+    .submit-row input:hover,
+    a.button:hover {
+        background: var(--accent-indigo-hover) !important;
+        transform: translateY(-1px);
+    }
+    .button.default,
+    input[type=submit].default,
+    .submit-row input.default {
+        background: var(--accent-emerald) !important;
+    }
+    .button.default:hover,
+    input[type=submit].default:hover,
+    .submit-row input.default:hover {
+        background: var(--accent-emerald-hover) !important;
+    }
+
+    /* Tables, filters, search, and inputs */
+    #result_list {
+        background: var(--bg-surface) !important;
+    }
+    #result_list a {
+        color: #a5b4fc !important;
+    }
+    tr.selected td,
+    tr.selected th {
+        background: rgba(99, 102, 241, 0.14) !important;
+    }
+    #changelist-filter {
+        background: var(--bg-surface) !important;
+        border: 1px solid var(--border-subtle) !important;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    #changelist-filter h2 {
+        background: var(--bg-surface-elevated) !important;
+        color: var(--text-primary) !important;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+    #changelist-filter li.selected a {
+        color: #a5b4fc !important;
+        font-weight: 600;
+    }
+    #searchbar,
+    input[type=text],
+    input[type=password],
+    input[type=email],
+    input[type=url],
+    select,
+    textarea {
+        background: var(--bg-surface-elevated) !important;
+        color: var(--text-primary) !important;
+        border: 1px solid var(--border-subtle) !important;
+        border-radius: 8px !important;
+        padding: 8px 12px !important;
+    }
+    #searchbar:focus,
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: none !important;
+        border-color: var(--accent-indigo) !important;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+    }
+
+    /* Pagination & alerts */
+    .paginator {
+        border-top: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+    }
+    .paginator a,
+    .paginator span {
+        border-radius: 6px;
+    }
+    .messagelist li {
+        border-radius: 8px;
+        background: var(--bg-surface-elevated);
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
+    }
+    .messagelist li.success {
+        border-left: 4px solid var(--accent-emerald);
+    }
+    .messagelist li.error {
+        border-left: 4px solid var(--accent-rose);
+    }
+    .messagelist li.warning {
+        border-left: 4px solid var(--accent-amber);
+    }
+
+    @media (max-width: 1024px) {
+        #header {
+            padding: 12px 16px;
+        }
+        #branding h1 {
+            font-size: 16px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">
+        <span style="color: #818cf8; font-weight: 800;">&lt;/&gt;</span>
+        <span>Portfolio Admin</span>
+    </a>
+</h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+
+
+{% comment %} {% extends "admin/base.html" %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrastyle %}
+<style>
+    :root {
         --admin-primary: #6366f1;
         --admin-dark: #1e293b;
         --admin-darker: #0f172a;
@@ -140,4 +375,4 @@
 </h1>
 {% endblock %}
 
-{% block nav-global %}{% endblock %}
+{% block nav-global %}{% endblock %} {% endcomment %}

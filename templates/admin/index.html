@@ -1,6 +1,269 @@
 {% extends "admin/index.html" %}
 
 {% block content %}
+<style>
+    /* Allow dashboard sections to span full width cleanly inside Django admin */
+    #content.dashboard #content-main {
+        width: 100%;
+        float: none;
+    }
+    #content.dashboard #content-related {
+        float: none;
+        width: 100%;
+        margin-left: 0;
+        margin-top: 24px;
+    }
+
+    .dash-wrap {
+        margin-bottom: 24px;
+    }
+    .dash-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+    .kpi-card {
+        background: #121620;
+        border: 1px solid #232a3b;
+        border-radius: 12px;
+        padding: 18px 20px;
+        position: relative;
+        overflow: hidden;
+    }
+    .kpi-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+    }
+    .kpi-card.indigo::before { background: #6366f1; }
+    .kpi-card.amber::before  { background: #f59e0b; }
+    .kpi-card.emerald::before{ background: #10b981; }
+    .kpi-card.rose::before   { background: #ec4899; }
+
+    .kpi-label {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #94a3b8;
+    }
+    .kpi-value {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #f8fafc;
+        margin: 8px 0 6px;
+    }
+    .kpi-meta {
+        font-size: 12px;
+        color: #94a3b8;
+    }
+
+    .dash-panel {
+        background: #121620;
+        border: 1px solid #232a3b;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 20px;
+    }
+    .dash-panel-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #f1f5f9;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .quick-actions-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .qa-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        color: #f8fafc !important;
+        background: #181d2b;
+        border: 1px solid #2a3348;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .qa-btn:hover {
+        background: #20273b;
+        border-color: #6366f1;
+        transform: translateY(-1px);
+    }
+    .qa-btn.primary {
+        background: #6366f1;
+        border-color: #6366f1;
+    }
+    .qa-btn.primary:hover {
+        background: #4f46e5;
+        border-color: #4f46e5;
+    }
+
+    .msg-table-wrap {
+        overflow-x: auto;
+    }
+    .msg-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .msg-table th {
+        text-align: left;
+        padding: 8px 12px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #94a3b8;
+        border-bottom: 1px solid #232a3b;
+    }
+    .msg-table td {
+        padding: 11px 12px;
+        font-size: 13px;
+        color: #e2e8f0;
+        border-bottom: 1px solid rgba(35, 42, 59, 0.65);
+    }
+    .msg-table tr:last-child td {
+        border-bottom: none;
+    }
+    .msg-snippet {
+        color: #94a3b8;
+        max-width: 280px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .badge-read {
+        display: inline-block;
+        background: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+    .badge-new {
+        display: inline-block;
+        background: rgba(245, 158, 11, 0.15);
+        color: #fbbf24;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+        .dash-kpi-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @media (max-width: 600px) {
+        .dash-kpi-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div id="admin-dashboard" class="dash-wrap">
+    <div class="dash-kpi-grid">
+        <div class="kpi-card indigo">
+            <div class="kpi-label">Total Projects</div>
+            <div class="kpi-value">{{ projects_count }}</div>
+            <div class="kpi-meta">{{ featured_count }} featured · {{ web_count }} web</div>
+        </div>
+
+        <div class="kpi-card amber">
+            <div class="kpi-label">Contact Messages</div>
+            <div class="kpi-value">{{ messages_count }}</div>
+            <div class="kpi-meta">{{ unread_messages }} unread</div>
+        </div>
+
+        <div class="kpi-card emerald">
+            <div class="kpi-label">Skills Listed</div>
+            <div class="kpi-value">{{ skills_count }}</div>
+            <div class="kpi-meta">Active: {{ active_skills }}</div>
+        </div>
+
+        <div class="kpi-card rose">
+            <div class="kpi-label">Resume Files</div>
+            <div class="kpi-value">{{ resumes_count }}</div>
+            <div class="kpi-meta">Latest: {% if latest_resume %}{{ latest_resume.title }}{% else %}None{% endif %}</div>
+        </div>
+    </div>
+
+    <div class="dash-panel">
+        <div class="dash-panel-title">
+            <span>Quick Actions</span>
+        </div>
+        <div class="quick-actions-row">
+            <a href="/admin/main/profile/" class="qa-btn primary">Edit Profile</a>
+            <a href="/admin/main/project/add/" class="qa-btn">Add Project</a>
+            <a href="/admin/main/skill/add/" class="qa-btn">Add Skill</a>
+            <a href="/admin/main/contactmessage/" class="qa-btn">Messages</a>
+            <a href="/admin/main/resume/add/" class="qa-btn">Upload Resume</a>
+            <a href="/" target="_blank" rel="noopener noreferrer" class="qa-btn">View Live Site</a>
+        </div>
+    </div>
+
+    {% if recent_messages %}
+    <div class="dash-panel">
+        <div class="dash-panel-title">
+            <span>Recent Messages</span>
+        </div>
+        <div class="msg-table-wrap">
+            <table class="msg-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for msg in recent_messages %}
+                    <tr>
+                        <td style="font-weight: 600;">{{ msg.name }}</td>
+                        <td style="color: #cbd5e1;">{{ msg.email }}</td>
+                        <td class="msg-snippet">{{ msg.message }}</td>
+                        <td>
+                            {% if msg.is_read %}
+                            <span class="badge-read">Read</span>
+                            {% else %}
+                            <span class="badge-new">New</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{{ block.super }}
+{% endblock %}
+
+
+
+{% comment %} {% extends "admin/index.html" %}
+
+{% block content %}
 <div id="admin-dashboard" style="margin-bottom: 30px;">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
         <!-- Projects -->
@@ -84,4 +347,4 @@
     {% endif %}
 </div>
 {{ block.super }}
-{% endblock %}
+{% endblock %} {% endcomment %}
