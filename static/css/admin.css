@@ -1,0 +1,1414 @@
+/* ============================================
+   PORTFOLIO ADMIN — matches the public site's design system
+   (style.css): Inter / Space Grotesk / JetBrains Mono,
+   indigo → cyan gradient, soft cards, light + dark themes.
+   Loaded after Django's base.css and dark_mode.css.
+   ============================================ */
+
+/* ========== Portfolio tokens (light) ========== */
+:root,
+html[data-theme="light"] {
+    --pf-bg: #f8fafc;
+    --pf-surface: #ffffff;
+    --pf-surface-2: #f1f5f9;
+    --pf-text: #0f172a;
+    --pf-muted: #475569;
+    --pf-subtle: #64748b;
+    --pf-accent: #4f46e5;
+    --pf-accent-hover: #4338ca;
+    --pf-accent-2: #06b6d4;
+    --pf-accent-3: #8b5cf6;
+    --pf-link: #4f46e5;
+    --pf-success: #10b981;
+    --pf-danger: #ef4444;
+    --pf-warning: #f59e0b;
+    --pf-border: rgba(15, 23, 42, 0.08);
+    --pf-border-strong: rgba(15, 23, 42, 0.16);
+    --pf-navbar-bg: rgba(255, 255, 255, 0.85);
+    --pf-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --pf-shadow-md: 0 10px 40px rgba(0, 0, 0, 0.08);
+    --pf-glow: rgba(79, 70, 229, 0.35);
+    --pf-tint: rgba(79, 70, 229, 0.08);
+    --pf-gradient: linear-gradient(135deg, var(--pf-accent), var(--pf-accent-2));
+    color-scheme: light;
+}
+
+/* ========== Portfolio tokens (dark) ========== */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --pf-bg: #020617;
+        --pf-surface: #0f172a;
+        --pf-surface-2: #1e293b;
+        --pf-text: #e5e7eb;
+        --pf-muted: #9ca3af;
+        --pf-subtle: #94a3b8;
+        --pf-link: #a5b4fc;
+        --pf-border: rgba(255, 255, 255, 0.08);
+        --pf-border-strong: rgba(255, 255, 255, 0.16);
+        --pf-navbar-bg: rgba(2, 6, 23, 0.85);
+        --pf-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+        --pf-shadow-md: 0 10px 40px rgba(0, 0, 0, 0.3);
+        --pf-glow: rgba(99, 102, 241, 0.25);
+        --pf-tint: rgba(99, 102, 241, 0.14);
+        color-scheme: dark;
+    }
+}
+
+html[data-theme="dark"] {
+    --pf-bg: #020617;
+    --pf-surface: #0f172a;
+    --pf-surface-2: #1e293b;
+    --pf-text: #e5e7eb;
+    --pf-muted: #9ca3af;
+    --pf-subtle: #94a3b8;
+    --pf-link: #a5b4fc;
+    --pf-border: rgba(255, 255, 255, 0.08);
+    --pf-border-strong: rgba(255, 255, 255, 0.16);
+    --pf-navbar-bg: rgba(2, 6, 23, 0.85);
+    --pf-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --pf-shadow-md: 0 10px 40px rgba(0, 0, 0, 0.3);
+    --pf-glow: rgba(99, 102, 241, 0.25);
+    --pf-tint: rgba(99, 102, 241, 0.14);
+    color-scheme: dark;
+}
+
+/* ========== Map Django admin variables onto the tokens ========== */
+:root,
+html[data-theme="light"],
+html[data-theme="dark"],
+html[data-theme="auto"] {
+    --primary: var(--pf-accent);
+    --secondary: var(--pf-accent);
+    --accent: var(--pf-accent-2);
+    --primary-fg: #ffffff;
+
+    --body-fg: var(--pf-text);
+    --body-bg: var(--pf-bg);
+    --body-quiet-color: var(--pf-muted);
+    --body-medium-color: var(--pf-muted);
+    --body-loud-color: var(--pf-text);
+
+    --header-color: var(--pf-text);
+    --header-branding-color: var(--pf-text);
+    --header-bg: var(--pf-navbar-bg);
+    --header-link-color: var(--pf-muted);
+
+    --breadcrumbs-fg: var(--pf-subtle);
+    --breadcrumbs-link-fg: var(--pf-link);
+    --breadcrumbs-bg: transparent;
+
+    --link-fg: var(--pf-link);
+    --link-hover-color: var(--pf-accent-2);
+    --link-selected-fg: var(--pf-accent);
+
+    --hairline-color: var(--pf-border);
+    --border-color: var(--pf-border-strong);
+
+    --error-fg: var(--pf-danger);
+
+    --message-debug-bg: var(--pf-surface);
+    --message-info-bg: var(--pf-surface);
+    --message-success-bg: var(--pf-surface);
+    --message-warning-bg: var(--pf-surface);
+    --message-error-bg: var(--pf-surface);
+
+    --darkened-bg: var(--pf-surface-2);
+    --selected-bg: var(--pf-tint);
+    --selected-row: var(--pf-tint);
+
+    --button-fg: #ffffff;
+    --button-bg: var(--pf-accent);
+    --button-hover-bg: var(--pf-accent-hover);
+    --default-button-bg: var(--pf-accent);
+    --default-button-hover-bg: var(--pf-accent-hover);
+    --close-button-bg: var(--pf-surface-2);
+    --close-button-hover-bg: var(--pf-border-strong);
+    --delete-button-bg: var(--pf-danger);
+    --delete-button-hover-bg: #dc2626;
+
+    --object-tools-fg: #ffffff;
+    --object-tools-bg: var(--pf-accent);
+    --object-tools-hover-bg: var(--pf-accent-hover);
+
+    --font-family-primary: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-family-monospace: 'JetBrains Mono', ui-monospace, "Cascadia Mono", monospace;
+}
+
+/* ========== Base ========== */
+body {
+    background: var(--pf-bg);
+    color: var(--pf-text);
+    font-family: var(--font-family-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a:link, a:visited {
+    color: var(--pf-link);
+    transition: color 0.2s;
+}
+a:focus, a:hover {
+    color: var(--pf-accent-2);
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Space Grotesk', var(--font-family-primary);
+    color: var(--pf-text);
+}
+
+code, pre, kbd, tt {
+    font-family: var(--font-family-monospace);
+}
+
+::selection {
+    background: var(--pf-accent);
+    color: #fff;
+}
+
+/* ========== Header (mirrors .modern-navbar) ========== */
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--pf-navbar-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--pf-border);
+    color: var(--pf-text);
+    padding: 14px 32px;
+    flex-shrink: 0;
+    gap: 10px 24px;
+}
+
+#branding h1,
+#site-name {
+    margin: 0;
+}
+
+#site-name a:link,
+#site-name a:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--pf-text);
+    text-decoration: none;
+    transition: transform 0.3s;
+}
+#site-name a:hover {
+    transform: scale(1.03);
+}
+
+.pf-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+.pf-logo .logo-bracket {
+    color: var(--pf-accent);
+}
+.pf-logo .logo-name {
+    background: var(--pf-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.pf-admin-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pf-accent);
+    background: var(--pf-tint);
+    border: 1px solid color-mix(in srgb, var(--pf-accent) 25%, transparent);
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+#user-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--pf-muted);
+}
+#user-tools strong {
+    color: var(--pf-text);
+    font-weight: 600;
+}
+#user-tools a,
+#logout-form button {
+    color: var(--pf-muted) !important;
+    font-weight: 500;
+    border-bottom: none;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+#user-tools a:hover,
+#logout-form button:hover {
+    color: var(--pf-accent) !important;
+    text-decoration: none;
+}
+
+/* "View site" styled like the portfolio's gradient "Hire Me" button */
+#user-tools a[href="/"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--pf-gradient);
+    color: #fff !important;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px var(--pf-glow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+#user-tools a[href="/"]:hover {
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--pf-glow);
+}
+
+#header .theme-toggle {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--pf-border);
+    background: var(--pf-surface-2);
+    transition: border-color 0.2s, transform 0.2s;
+}
+#header .theme-toggle:hover {
+    border-color: var(--pf-accent);
+    transform: translateY(-1px);
+}
+#header .theme-toggle svg.theme-icon-when-auto,
+#header .theme-toggle svg.theme-icon-when-dark,
+#header .theme-toggle svg.theme-icon-when-light {
+    fill: var(--pf-accent);
+    color: var(--pf-bg);
+}
+
+/* ========== Breadcrumbs ========== */
+div.breadcrumbs {
+    background: transparent;
+    color: var(--pf-subtle);
+    padding: 14px 32px 0;
+    font-size: 0.8rem;
+    border: none;
+}
+div.breadcrumbs a {
+    color: var(--pf-link);
+    font-weight: 500;
+}
+div.breadcrumbs a:hover {
+    color: var(--pf-accent-2);
+}
+
+/* ========== Layout ========== */
+.main {
+    background: var(--pf-bg);
+}
+#content {
+    padding: 20px 32px 40px;
+}
+#content > h1,
+#content h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--pf-text);
+    margin: 6px 0 22px;
+}
+#content > h2 {
+    color: var(--pf-muted);
+    font-weight: 500;
+}
+
+/* ========== Sidebar nav ========== */
+#nav-sidebar {
+    background: var(--pf-bg);
+    border-right: 1px solid var(--pf-border);
+}
+.toggle-nav-sidebar {
+    background: var(--pf-bg);
+    border-right: 1px solid var(--pf-border);
+    color: var(--pf-muted);
+}
+.toggle-nav-sidebar:hover,
+.toggle-nav-sidebar:focus {
+    background: var(--pf-surface-2);
+}
+#nav-filter {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border-strong);
+    border-radius: 10px;
+    margin: 10px 0 12px;
+}
+#nav-sidebar .current-model {
+    background: var(--pf-tint);
+}
+#nav-sidebar .current-model a {
+    color: var(--pf-accent);
+    font-weight: 600;
+}
+
+/* ========== Cards / modules ========== */
+.module {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 16px;
+    box-shadow: var(--pf-shadow-sm);
+    overflow: hidden;
+}
+#content-main .module,
+#content-related .module {
+    margin-bottom: 22px;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: transparent;
+    color: var(--pf-text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--pf-border);
+    position: relative;
+}
+.module h2::before,
+.module caption::before,
+.inline-group h2::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--pf-gradient);
+    vertical-align: middle;
+    transform: translateY(-1px);
+}
+.module h2.visually-hidden::before,
+.module caption.visually-hidden::before {
+    content: none;
+}
+/* Keep Django's screen-reader-only headings hidden despite the card styles above */
+.module h2.visually-hidden,
+.module caption.visually-hidden,
+#changelist-filter h2.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+}
+.module caption a.section:link,
+.module caption a.section:visited {
+    color: var(--pf-text);
+}
+.module caption a.section:hover {
+    color: var(--pf-accent);
+}
+
+/* App list rows */
+.app-list .module table,
+#content-main .module table {
+    width: 100%;
+}
+.module table th,
+.module table td {
+    border-bottom: 1px solid var(--pf-border);
+    padding: 11px 18px;
+    vertical-align: middle;
+}
+.module table tr:last-child th,
+.module table tr:last-child td {
+    border-bottom: none;
+}
+.module table th a:link,
+.module table th a:visited {
+    color: var(--pf-text);
+    font-weight: 500;
+}
+.module table th a:hover {
+    color: var(--pf-accent);
+}
+.module table tr {
+    transition: background 0.2s;
+}
+.app-list .module table tr:hover,
+#content-main .module table tbody tr:hover {
+    background: var(--pf-surface-2);
+}
+a.addlink,
+a.changelink,
+a.viewlink {
+    font-weight: 500;
+}
+
+/* Recent actions */
+#recent-actions-module h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    color: var(--pf-muted);
+    padding: 12px 18px 4px;
+}
+#recent-actions-module .actionlist {
+    padding: 4px 18px 16px;
+}
+#recent-actions-module .actionlist li {
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--pf-border);
+}
+#recent-actions-module .actionlist li:last-child {
+    border-bottom: none;
+}
+.mini.quiet {
+    color: var(--pf-subtle);
+}
+
+/* ========== Buttons ========== */
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input,
+a.button {
+    background: var(--pf-accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: var(--font-family-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+.button:hover,
+input[type=submit]:hover,
+input[type=button]:hover,
+.submit-row input:hover,
+a.button:hover {
+    background: var(--pf-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--pf-glow);
+}
+.button.default,
+input[type=submit].default,
+.submit-row input.default {
+    background: var(--pf-gradient);
+    box-shadow: 0 6px 20px var(--pf-glow);
+}
+.button.default:hover,
+input[type=submit].default:hover,
+.submit-row input.default:hover {
+    background: var(--pf-gradient);
+    filter: brightness(1.05);
+}
+
+/* Secondary / outline buttons */
+.submit-row a.closelink,
+.submit-row button.closelink,
+.button.cancel-link,
+a.cancel-link {
+    background: transparent;
+    color: var(--pf-text) !important;
+    border: 1px solid var(--pf-border-strong);
+    border-radius: 10px;
+}
+.submit-row a.closelink:hover,
+a.cancel-link:hover {
+    border-color: var(--pf-accent);
+    color: var(--pf-accent) !important;
+    background: transparent;
+}
+
+.submit-row {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--pf-shadow-sm);
+    gap: 10px;
+}
+.submit-row a.deletelink {
+    border-radius: 10px;
+    padding: 10px 16px;
+    height: auto;
+    line-height: 1.4;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--pf-danger) 12%, transparent);
+    color: var(--pf-danger) !important;
+    border: 1px solid color-mix(in srgb, var(--pf-danger) 30%, transparent);
+}
+.submit-row a.deletelink:hover {
+    background: var(--pf-danger);
+    color: #fff !important;
+}
+
+/* Object tools ("Add project +", "History") */
+.object-tools a:link,
+.object-tools a:visited {
+    background: var(--pf-gradient);
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    box-shadow: 0 4px 15px var(--pf-glow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.object-tools a:focus,
+.object-tools a:hover {
+    background: var(--pf-gradient);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--pf-glow);
+}
+
+/* ========== Forms ========== */
+input[type=text],
+input[type=password],
+input[type=email],
+input[type=url],
+input[type=number],
+input[type=tel],
+input[type=search],
+input[type=date],
+input[type=time],
+input[type=datetime-local],
+textarea,
+select,
+.vTextField,
+#searchbar {
+    background: var(--pf-surface);
+    color: var(--pf-text);
+    border: 1px solid var(--pf-border-strong);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-family: var(--font-family-primary);
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+select {
+    height: auto;
+}
+input:focus,
+textarea:focus,
+select:focus,
+#searchbar:focus {
+    outline: none;
+    border-color: var(--pf-accent);
+    box-shadow: 0 0 0 3px var(--pf-glow);
+}
+input[type=checkbox],
+input[type=radio] {
+    accent-color: var(--pf-accent);
+}
+
+fieldset.module {
+    padding: 0;
+}
+.form-row {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--pf-border);
+}
+.form-row:last-child {
+    border-bottom: none;
+}
+.aligned label,
+form .aligned label {
+    color: var(--pf-muted);
+    font-weight: 500;
+}
+label.required,
+.required label {
+    color: var(--pf-text);
+    font-weight: 600;
+}
+.help,
+p.help,
+form p.help,
+div.help,
+.help-tooltip {
+    color: var(--pf-subtle);
+    font-size: 0.78rem;
+}
+.errornote {
+    background: color-mix(in srgb, var(--pf-danger) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--pf-danger) 30%, transparent);
+    border-radius: 12px;
+    color: var(--pf-danger);
+}
+ul.errorlist {
+    color: var(--pf-danger);
+}
+.errors input,
+.errors select,
+.errors textarea {
+    border-color: var(--pf-danger);
+}
+
+/* Collapsible fieldsets */
+fieldset details > summary,
+.collapse summary {
+    color: var(--pf-text);
+}
+
+/* Inlines */
+.inline-group {
+    border-radius: 16px;
+}
+.inline-group .tabular td.original p {
+    color: var(--pf-subtle);
+}
+.inline-related h3 {
+    background: var(--pf-surface-2);
+    color: var(--pf-text);
+    border-bottom: 1px solid var(--pf-border);
+}
+
+/* Filter horizontal / vertical widget */
+.selector-available h2,
+.selector-chosen h2,
+.selector-available-title,
+.selector-chosen-title {
+    background: var(--pf-surface-2);
+    color: var(--pf-text);
+    border-radius: 12px 12px 0 0;
+}
+.selector-chosen h2,
+.selector-chosen-title {
+    background: var(--pf-tint);
+    color: var(--pf-accent);
+}
+.selector select {
+    border-radius: 0 0 12px 12px;
+}
+
+/* ========== Change list ========== */
+#changelist .changelist-form-container {
+    gap: 22px;
+}
+#toolbar {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--pf-shadow-sm);
+}
+#toolbar form input[type=submit] {
+    padding: 9px 16px;
+}
+#changelist .actions {
+    background: transparent;
+    border: none;
+    color: var(--pf-muted);
+    padding: 6px 2px 12px;
+}
+#changelist .actions select {
+    padding: 7px 10px;
+}
+#changelist .actions .button {
+    padding: 8px 14px;
+}
+
+#changelist .results,
+.results {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 16px;
+    box-shadow: var(--pf-shadow-sm);
+    overflow-x: auto;
+}
+#result_list {
+    width: 100%;
+    border: none;
+}
+thead th,
+tfoot td {
+    background: var(--pf-surface-2);
+    color: var(--pf-subtle);
+    border-bottom: 1px solid var(--pf-border);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+thead th a:link,
+thead th a:visited {
+    color: var(--pf-subtle);
+}
+thead th.sorted {
+    background: var(--pf-tint);
+}
+thead th.sorted a:link,
+thead th.sorted a:visited {
+    color: var(--pf-accent);
+}
+#result_list td,
+#result_list th {
+    border-bottom: 1px solid var(--pf-border);
+    padding: 12px 14px;
+    vertical-align: middle;
+}
+#result_list tbody tr:last-child td,
+#result_list tbody tr:last-child th {
+    border-bottom: none;
+}
+#result_list tbody tr {
+    transition: background 0.2s;
+}
+#result_list tbody tr:hover {
+    background: var(--pf-surface-2);
+}
+#result_list tbody tr.selected,
+tr.selected td,
+tr.selected th {
+    background: var(--pf-tint);
+}
+#result_list th a:link,
+#result_list th a:visited {
+    font-weight: 600;
+    color: var(--pf-text);
+}
+#result_list th a:hover {
+    color: var(--pf-accent);
+}
+.row1, .row2 {
+    background: transparent;
+}
+
+/* Filter sidebar */
+#changelist-filter {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 16px;
+    box-shadow: var(--pf-shadow-sm);
+    overflow: hidden;
+}
+#changelist-filter h2 {
+    background: transparent;
+    color: var(--pf-text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--pf-border);
+}
+#changelist-filter h3,
+#changelist-filter summary {
+    color: var(--pf-subtle);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+#changelist-filter li a {
+    color: var(--pf-muted);
+    border-radius: 8px;
+    transition: color 0.2s;
+}
+#changelist-filter li a:hover {
+    color: var(--pf-accent);
+}
+#changelist-filter li.selected {
+    border-left-color: var(--pf-accent);
+}
+#changelist-filter li.selected a {
+    color: var(--pf-accent);
+    font-weight: 600;
+}
+#changelist-filter-extra-actions a,
+#changelist-filter-clear a {
+    color: var(--pf-danger);
+}
+
+/* Date hierarchy */
+.xfull {
+    color: var(--pf-muted);
+}
+ul.toplinks li a {
+    color: var(--pf-link);
+}
+
+/* Pagination */
+.paginator {
+    border-top: none;
+    color: var(--pf-muted);
+    padding: 14px 4px 0;
+    font-size: 0.85rem;
+}
+.paginator a:link,
+.paginator a:visited,
+.paginator .this-page {
+    display: inline-block;
+    min-width: 32px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+.paginator a:link,
+.paginator a:visited {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    color: var(--pf-text);
+}
+.paginator a:hover {
+    border-color: var(--pf-accent);
+    color: var(--pf-accent);
+}
+.paginator .this-page {
+    background: var(--pf-gradient);
+    color: #fff;
+    font-weight: 600;
+}
+.paginator a.showall {
+    background: transparent;
+    border: none;
+    color: var(--pf-link);
+}
+
+/* Boolean icons in tables keep Django's SVGs; give status-like fields a pill */
+img[src*="icon-yes"],
+img[src*="icon-no"] {
+    vertical-align: middle;
+}
+
+/* ========== Messages ========== */
+ul.messagelist {
+    padding: 0 32px;
+    margin-top: 16px;
+}
+ul.messagelist li {
+    background-color: var(--pf-surface);
+    background-position: 16px 50%;
+    color: var(--pf-text);
+    border: 1px solid var(--pf-border);
+    border-left: 4px solid var(--pf-accent);
+    border-radius: 12px;
+    box-shadow: var(--pf-shadow-sm);
+    margin-bottom: 10px;
+    padding: 12px 16px 12px 44px;
+    font-size: 0.88rem;
+}
+ul.messagelist li.success { border-left-color: var(--pf-success); }
+ul.messagelist li.warning { border-left-color: var(--pf-warning); }
+ul.messagelist li.error   { border-left-color: var(--pf-danger); }
+
+/* ========== Delete confirmation / misc ========== */
+.delete-confirmation form input[type="submit"] {
+    background: var(--pf-danger);
+    border-radius: 10px;
+}
+.delete-confirmation form .cancel-link {
+    padding: 10px 18px;
+}
+
+.calendarbox,
+.clockbox {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 14px;
+    box-shadow: var(--pf-shadow-md);
+}
+.calendar caption,
+.calendarbox h2 {
+    background: var(--pf-surface-2);
+    color: var(--pf-text);
+}
+.calendar td.selected a,
+.calendar td a:active {
+    background: var(--pf-accent);
+    color: #fff;
+}
+
+#footer {
+    background: transparent;
+    color: var(--pf-subtle);
+}
+
+/* ========== Login page ========== */
+body.login {
+    background:
+        radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--pf-accent) 16%, transparent), transparent 45%),
+        radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--pf-accent-2) 14%, transparent), transparent 45%),
+        var(--pf-bg);
+    min-height: 100vh;
+}
+.login #container {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 20px;
+    box-shadow: var(--pf-shadow-md);
+    overflow: hidden;
+    margin: 12vh auto 40px;
+    width: min(420px, calc(100% - 32px));
+}
+.login #header {
+    position: static;
+    background: transparent;
+    border-bottom: 1px solid var(--pf-border);
+    justify-content: center;
+    padding: 24px 28px 18px;
+}
+.login #site-name a:link,
+.login #site-name a:visited {
+    font-size: 1.5rem;
+}
+.login #content {
+    padding: 22px 28px 28px;
+}
+.login .form-row {
+    padding: 0 0 14px;
+    border-bottom: none;
+}
+.login .form-row label {
+    display: block;
+    color: var(--pf-muted);
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+.login .form-row input {
+    width: 100%;
+    padding: 11px 14px;
+}
+.login .submit-row {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 8px 0 0;
+}
+.login .submit-row input {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.95rem;
+    background: var(--pf-gradient);
+    box-shadow: 0 6px 20px var(--pf-glow);
+}
+.login .password-reset-link {
+    text-align: center;
+}
+
+/* ========== Dashboard (admin/index.html) ========== */
+/* Django underlines every content link for accessibility; the portfolio's
+   button- and card-style links don't need it (ID prefix beats its specificity). */
+html body #container a.kpi-card,
+html body #container a.qa-btn,
+html body #container .dash-panel-title a,
+html body #container .msg-name a,
+html body #container div.breadcrumbs a,
+html body #container .paginator a,
+html body #container #result_list a,
+html body #container #changelist-filter a,
+html body #container .submit-row a,
+html body #container .module caption a,
+html body #container #recent-actions-module a {
+    text-decoration: none;
+}
+html body #container .dash-panel-title a:hover,
+html body #container .msg-name a:hover,
+html body #container div.breadcrumbs a:hover,
+html body #container #result_list a:hover {
+    text-decoration: underline;
+}
+
+body.dashboard #content {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: start;
+    /* Django fixes the dashboard at 600px and reserves 300px for a floated sidebar */
+    width: auto;
+    max-width: 1240px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+body.dashboard #content > #admin-dashboard {
+    grid-column: 1 / -1;
+}
+body.dashboard #content #content-main {
+    width: auto;
+    float: none;
+    min-width: 0;
+}
+body.dashboard #content #content-related {
+    float: none;
+    width: auto;
+    margin: 0;
+    min-width: 0;
+}
+#content-related,
+#content-related .module {
+    background: var(--pf-surface);
+}
+#content-related {
+    border-radius: 16px;
+}
+.app-list .module table tbody tr:nth-child(even),
+.module table tbody tr:nth-child(even) {
+    background: transparent;
+}
+body.dashboard #content > br.clear {
+    display: none;
+}
+
+.dash-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.dash-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--pf-accent);
+    background: var(--pf-tint);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+.dash-eyebrow .dot-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pf-success);
+    animation: pfPulseDot 2s infinite;
+}
+@keyframes pfPulseDot {
+    0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+    70%  { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.dash-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0;
+    color: var(--pf-text);
+}
+.dash-title .gradient-text {
+    background: var(--pf-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.dash-sub {
+    color: var(--pf-muted);
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+}
+.section-line {
+    width: 80px;
+    height: 4px;
+    background: var(--pf-gradient);
+    border-radius: 4px;
+    margin-top: 14px;
+}
+
+.dash-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+.kpi-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 24px;
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 16px;
+    box-shadow: var(--pf-shadow-sm);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+a.kpi-card:link,
+a.kpi-card:visited {
+    color: inherit;
+}
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--pf-shadow-md);
+    border-color: color-mix(in srgb, var(--kpi-color) 40%, transparent);
+}
+.kpi-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--kpi-color);
+    background: color-mix(in srgb, var(--kpi-color) 12%, transparent);
+}
+.kpi-card.indigo  { --kpi-color: var(--pf-accent); }
+.kpi-card.cyan    { --kpi-color: var(--pf-accent-2); }
+.kpi-card.emerald { --kpi-color: var(--pf-success); }
+.kpi-card.violet  { --kpi-color: var(--pf-accent-3); }
+
+.kpi-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--pf-text);
+}
+.kpi-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--pf-text);
+    margin-top: 2px;
+}
+.kpi-meta {
+    font-size: 0.78rem;
+    color: var(--pf-subtle);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.kpi-body {
+    min-width: 0;
+}
+
+.dash-panel {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border);
+    border-radius: 16px;
+    box-shadow: var(--pf-shadow-sm);
+    padding: 20px 22px;
+    margin-bottom: 24px;
+}
+.dash-panel-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--pf-text);
+    margin-bottom: 16px;
+}
+.dash-panel-title i {
+    color: var(--pf-accent);
+    margin-right: 8px;
+}
+.dash-panel-title a {
+    font-family: var(--font-family-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.quick-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+a.qa-btn:link,
+a.qa-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--pf-text);
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-border-strong);
+    transition: transform 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+a.qa-btn i {
+    color: var(--pf-accent);
+}
+a.qa-btn:hover {
+    border-color: var(--pf-accent);
+    color: var(--pf-accent);
+    transform: translateY(-3px);
+}
+a.qa-btn.primary:link,
+a.qa-btn.primary:visited {
+    background: var(--pf-gradient);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 6px 20px var(--pf-glow);
+}
+a.qa-btn.primary i {
+    color: #fff;
+}
+a.qa-btn.primary:hover {
+    color: #fff;
+    box-shadow: 0 12px 30px var(--pf-glow);
+}
+
+.msg-table-wrap {
+    overflow-x: auto;
+    margin: 0 -22px -20px;
+}
+.msg-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.msg-table th {
+    text-align: left;
+    padding: 10px 22px;
+    background: var(--pf-surface-2);
+    color: var(--pf-subtle);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--pf-border);
+}
+.msg-table td {
+    padding: 12px 22px;
+    font-size: 0.88rem;
+    color: var(--pf-text);
+    border-bottom: 1px solid var(--pf-border);
+}
+.msg-table tr:last-child td {
+    border-bottom: none;
+}
+.msg-table tbody tr {
+    transition: background 0.2s;
+}
+.msg-table tbody tr:hover {
+    background: var(--pf-surface-2);
+}
+.msg-name {
+    font-weight: 600;
+}
+.msg-email {
+    color: var(--pf-muted);
+}
+.msg-snippet {
+    color: var(--pf-subtle);
+    max-width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.badge-read,
+.badge-new {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+.badge-read {
+    color: var(--pf-success);
+    background: color-mix(in srgb, var(--pf-success) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--pf-success) 30%, transparent);
+}
+.badge-new {
+    color: var(--pf-warning);
+    background: color-mix(in srgb, var(--pf-warning) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--pf-warning) 30%, transparent);
+}
+.badge-new::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.dash-empty {
+    color: var(--pf-subtle);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ========== Responsive ========== */
+/* Keep the navbar-style header in one row until phone widths
+   (Django stacks it below 1024px). */
+@media (min-width: 768px) {
+    #header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+    #site-name {
+        margin: 0;
+    }
+}
+@media (max-width: 1100px) {
+    .dash-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 1024px) {
+    #header {
+        padding: 12px 16px;
+    }
+    div.breadcrumbs {
+        padding: 12px 16px 0;
+    }
+    #content {
+        padding: 16px 16px 32px;
+    }
+    ul.messagelist {
+        padding: 0 16px;
+    }
+    body.dashboard #content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 767px) {
+    #header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    #site-name a:link,
+    #site-name a:visited {
+        font-size: 1.15rem;
+    }
+    .dash-kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .msg-email {
+        display: none;
+    }
+}

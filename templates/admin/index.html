@@ -1,235 +1,82 @@
 {% extends "admin/index.html" %}
 
+{% block content_title %}{% endblock %}
+
 {% block content %}
-<style>
-    /* Allow dashboard sections to span full width cleanly inside Django admin */
-    #content.dashboard #content-main {
-        width: 100%;
-        float: none;
-    }
-    #content.dashboard #content-related {
-        float: none;
-        width: 100%;
-        margin-left: 0;
-        margin-top: 24px;
-    }
+<div id="admin-dashboard">
+    <div class="dash-hero">
+        <div>
+            <span class="dash-eyebrow"><span class="dot-indicator"></span>dashboard</span>
+            <h1 class="dash-title">Welcome back, <span class="gradient-text">{% firstof user.get_short_name user.get_username %}</span></h1>
+            <p class="dash-sub">Manage the projects, skills and messages on your portfolio.</p>
+            <div class="section-line"></div>
+        </div>
+    </div>
 
-    .dash-wrap {
-        margin-bottom: 24px;
-    }
-    .dash-kpi-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-        margin-bottom: 20px;
-    }
-    .kpi-card {
-        background: #121620;
-        border: 1px solid #232a3b;
-        border-radius: 12px;
-        padding: 18px 20px;
-        position: relative;
-        overflow: hidden;
-    }
-    .kpi-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-    }
-    .kpi-card.indigo::before { background: #6366f1; }
-    .kpi-card.amber::before  { background: #f59e0b; }
-    .kpi-card.emerald::before{ background: #10b981; }
-    .kpi-card.rose::before   { background: #ec4899; }
-
-    .kpi-label {
-        font-size: 12px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #94a3b8;
-    }
-    .kpi-value {
-        font-size: 30px;
-        font-weight: 800;
-        line-height: 1.15;
-        color: #f8fafc;
-        margin: 8px 0 6px;
-    }
-    .kpi-meta {
-        font-size: 12px;
-        color: #94a3b8;
-    }
-
-    .dash-panel {
-        background: #121620;
-        border: 1px solid #232a3b;
-        border-radius: 12px;
-        padding: 18px 20px;
-        margin-bottom: 20px;
-    }
-    .dash-panel-title {
-        font-size: 14px;
-        font-weight: 700;
-        color: #f1f5f9;
-        margin-bottom: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-    .quick-actions-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-    .qa-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 9px 14px;
-        border-radius: 8px;
-        font-size: 13px;
-        font-weight: 600;
-        text-decoration: none;
-        color: #f8fafc !important;
-        background: #181d2b;
-        border: 1px solid #2a3348;
-        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-    }
-    .qa-btn:hover {
-        background: #20273b;
-        border-color: #6366f1;
-        transform: translateY(-1px);
-    }
-    .qa-btn.primary {
-        background: #6366f1;
-        border-color: #6366f1;
-    }
-    .qa-btn.primary:hover {
-        background: #4f46e5;
-        border-color: #4f46e5;
-    }
-
-    .msg-table-wrap {
-        overflow-x: auto;
-    }
-    .msg-table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-    .msg-table th {
-        text-align: left;
-        padding: 8px 12px;
-        font-size: 11px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #94a3b8;
-        border-bottom: 1px solid #232a3b;
-    }
-    .msg-table td {
-        padding: 11px 12px;
-        font-size: 13px;
-        color: #e2e8f0;
-        border-bottom: 1px solid rgba(35, 42, 59, 0.65);
-    }
-    .msg-table tr:last-child td {
-        border-bottom: none;
-    }
-    .msg-snippet {
-        color: #94a3b8;
-        max-width: 280px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-    .badge-read {
-        display: inline-block;
-        background: rgba(16, 185, 129, 0.15);
-        color: #34d399;
-        border: 1px solid rgba(16, 185, 129, 0.3);
-        padding: 2px 9px;
-        border-radius: 999px;
-        font-size: 11px;
-        font-weight: 600;
-    }
-    .badge-new {
-        display: inline-block;
-        background: rgba(245, 158, 11, 0.15);
-        color: #fbbf24;
-        border: 1px solid rgba(245, 158, 11, 0.3);
-        padding: 2px 9px;
-        border-radius: 999px;
-        font-size: 11px;
-        font-weight: 600;
-    }
-
-    @media (max-width: 1024px) {
-        .dash-kpi-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-    @media (max-width: 600px) {
-        .dash-kpi-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-</style>
-
-<div id="admin-dashboard" class="dash-wrap">
     <div class="dash-kpi-grid">
-        <div class="kpi-card indigo">
-            <div class="kpi-label">Total Projects</div>
-            <div class="kpi-value">{{ projects_count }}</div>
-            <div class="kpi-meta">{{ featured_count }} featured · {{ web_count }} web</div>
-        </div>
+        <a class="kpi-card indigo" href="{% url 'admin:main_project_changelist' %}">
+            <div class="kpi-icon"><i class="fas fa-code"></i></div>
+            <div class="kpi-body">
+                <div class="kpi-value">{{ projects_count }}</div>
+                <div class="kpi-label">Projects</div>
+                <div class="kpi-meta">{{ featured_count }} featured · {{ web_count }} web</div>
+            </div>
+        </a>
 
-        <div class="kpi-card amber">
-            <div class="kpi-label">Contact Messages</div>
-            <div class="kpi-value">{{ messages_count }}</div>
-            <div class="kpi-meta">{{ unread_messages }} unread</div>
-        </div>
+        <a class="kpi-card cyan" href="{% url 'admin:main_contactmessage_changelist' %}">
+            <div class="kpi-icon"><i class="fas fa-envelope"></i></div>
+            <div class="kpi-body">
+                <div class="kpi-value">{{ messages_count }}</div>
+                <div class="kpi-label">Messages</div>
+                <div class="kpi-meta">{{ unread_messages }} unread</div>
+            </div>
+        </a>
 
-        <div class="kpi-card emerald">
-            <div class="kpi-label">Skills Listed</div>
-            <div class="kpi-value">{{ skills_count }}</div>
-            <div class="kpi-meta">Active: {{ active_skills }}</div>
-        </div>
+        <a class="kpi-card emerald" href="{% url 'admin:main_skill_changelist' %}">
+            <div class="kpi-icon"><i class="fas fa-bolt"></i></div>
+            <div class="kpi-body">
+                <div class="kpi-value">{{ skills_count }}</div>
+                <div class="kpi-label">Skills</div>
+                <div class="kpi-meta">{{ active_skills }} active</div>
+            </div>
+        </a>
 
-        <div class="kpi-card rose">
-            <div class="kpi-label">Resume Files</div>
-            <div class="kpi-value">{{ resumes_count }}</div>
-            <div class="kpi-meta">Latest: {% if latest_resume %}{{ latest_resume.title }}{% else %}None{% endif %}</div>
-        </div>
+        <a class="kpi-card violet" href="{% url 'admin:main_resume_changelist' %}">
+            <div class="kpi-icon"><i class="fas fa-file-alt"></i></div>
+            <div class="kpi-body">
+                <div class="kpi-value">{{ resumes_count }}</div>
+                <div class="kpi-label">Resume files</div>
+                <div class="kpi-meta">Latest: {% if latest_resume %}{{ latest_resume.title }}{% else %}none{% endif %}</div>
+            </div>
+        </a>
     </div>
 
     <div class="dash-panel">
         <div class="dash-panel-title">
-            <span>Quick Actions</span>
+            <span><i class="fas fa-rocket"></i>Quick actions</span>
         </div>
         <div class="quick-actions-row">
-            <a href="/admin/main/profile/" class="qa-btn primary">Edit Profile</a>
-            <a href="/admin/main/project/add/" class="qa-btn">Add Project</a>
-            <a href="/admin/main/skill/add/" class="qa-btn">Add Skill</a>
-            <a href="/admin/main/contactmessage/" class="qa-btn">Messages</a>
-            <a href="/admin/main/resume/add/" class="qa-btn">Upload Resume</a>
-            <a href="/" target="_blank" rel="noopener noreferrer" class="qa-btn">View Live Site</a>
+            <a href="{% url 'admin:main_project_add' %}" class="qa-btn primary"><i class="fas fa-plus"></i> Add project</a>
+            <a href="{% url 'admin:main_profile_changelist' %}" class="qa-btn"><i class="fas fa-user"></i> Edit profile</a>
+            <a href="{% url 'admin:main_skill_add' %}" class="qa-btn"><i class="fas fa-star"></i> Add skill</a>
+            <a href="{% url 'admin:main_contactmessage_changelist' %}" class="qa-btn"><i class="fas fa-inbox"></i> Messages</a>
+            <a href="{% url 'admin:main_resume_add' %}" class="qa-btn"><i class="fas fa-upload"></i> Upload resume</a>
+            <a href="/" target="_blank" rel="noopener noreferrer" class="qa-btn"><i class="fas fa-arrow-up-right-from-square"></i> View live site</a>
         </div>
     </div>
 
-    {% if recent_messages %}
     <div class="dash-panel">
         <div class="dash-panel-title">
-            <span>Recent Messages</span>
+            <span><i class="fas fa-envelope-open-text"></i>Recent messages</span>
+            <a href="{% url 'admin:main_contactmessage_changelist' %}">View all →</a>
         </div>
+        {% if recent_messages %}
         <div class="msg-table-wrap">
             <table class="msg-table">
                 <thead>
                     <tr>
                         <th>Name</th>
-                        <th>Email</th>
+                        <th class="msg-email">Email</th>
                         <th>Message</th>
                         <th>Status</th>
                     </tr>
@@ -237,8 +84,8 @@
                 <tbody>
                     {% for msg in recent_messages %}
                     <tr>
-                        <td style="font-weight: 600;">{{ msg.name }}</td>
-                        <td style="color: #cbd5e1;">{{ msg.email }}</td>
+                        <td class="msg-name"><a href="{% url 'admin:main_contactmessage_change' msg.pk %}">{{ msg.name }}</a></td>
+                        <td class="msg-email">{{ msg.email }}</td>
                         <td class="msg-snippet">{{ msg.message }}</td>
                         <td>
                             {% if msg.is_read %}
@@ -252,99 +99,11 @@
                 </tbody>
             </table>
         </div>
+        {% else %}
+        <p class="dash-empty">No messages yet.</p>
+        {% endif %}
     </div>
-    {% endif %}
 </div>
 
 {{ block.super }}
 {% endblock %}
-
-
-
-{% comment %} {% extends "admin/index.html" %}
-
-{% block content %}
-<div id="admin-dashboard" style="margin-bottom: 30px;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
-        <!-- Projects -->
-        <div style="background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 12px; padding: 20px; color: white;">
-            <div style="font-size: 32px; font-weight: 800;">{{ projects_count }}</div>
-            <div style="font-size: 13px; opacity: 0.9; margin-top: 4px;">Total Projects</div>
-            <div style="margin-top: 10px; font-size: 12px; opacity: 0.8;">
-                {{ featured_count }} featured · {{ web_count }} web
-            </div>
-        </div>
-        <!-- Messages -->
-        <div style="background: linear-gradient(135deg, #f59e0b, #f97316); border-radius: 12px; padding: 20px; color: white;">
-            <div style="font-size: 32px; font-weight: 800;">{{ messages_count }}</div>
-            <div style="font-size: 13px; opacity: 0.9; margin-top: 4px;">Contact Messages</div>
-            <div style="margin-top: 10px; font-size: 12px; opacity: 0.8;">
-                {{ unread_messages }} unread
-            </div>
-        </div>
-        <!-- Skills -->
-        <div style="background: linear-gradient(135deg, #10b981, #14b8a6); border-radius: 12px; padding: 20px; color: white;">
-            <div style="font-size: 32px; font-weight: 800;">{{ skills_count }}</div>
-            <div style="font-size: 13px; opacity: 0.9; margin-top: 4px;">Skills Listed</div>
-            <div style="margin-top: 10px; font-size: 12px; opacity: 0.8;">
-                Active: {{ active_skills }}
-            </div>
-        </div>
-        <!-- Resume -->
-        <div style="background: linear-gradient(135deg, #ef4444, #ec4899); border-radius: 12px; padding: 20px; color: white;">
-            <div style="font-size: 32px; font-weight: 800;">{{ resumes_count }}</div>
-            <div style="font-size: 13px; opacity: 0.9; margin-top: 4px;">Resume Files</div>
-            <div style="margin-top: 10px; font-size: 12px; opacity: 0.8;">
-                Latest: {% if latest_resume %}{{ latest_resume.title }}{% else %}None{% endif %}
-            </div>
-        </div>
-    </div>
-
-    <!-- Quick Actions -->
-    <div style="background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 24px; color: white;">
-        <div style="font-size: 16px; font-weight: 700; margin-bottom: 14px;">⚡ Quick Actions</div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="/admin/main/profile/" style="background: #6366f1; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">👤 Edit Profile</a>
-            <a href="/admin/main/project/add/" style="background: #10b981; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">➕ Add Project</a>
-            <a href="/admin/main/skill/add/" style="background: #f59e0b; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">⭐ Add Skill</a>
-            <a href="/admin/main/contactmessage/" style="background: #ef4444; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">📬 Messages</a>
-            <a href="/admin/main/resume/add/" style="background: #8b5cf6; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">📄 Upload Resume</a>
-            <a href="/" target="_blank" style="background: #64748b; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">🌐 View Site</a>
-        </div>
-    </div>
-
-    <!-- Recent Messages -->
-    {% if recent_messages %}
-    <div style="background: white; border-radius: 12px; border: 1px solid #e2e8f0; padding: 20px; margin-bottom: 24px;">
-        <div style="font-size: 16px; font-weight: 700; color: #1e293b; margin-bottom: 14px;">📩 Recent Messages</div>
-        <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-                <tr style="text-align: left; border-bottom: 2px solid #e2e8f0;">
-                    <th style="padding: 8px 12px; font-size: 12px; color: #64748b; text-transform: uppercase;">Name</th>
-                    <th style="padding: 8px 12px; font-size: 12px; color: #64748b; text-transform: uppercase;">Email</th>
-                    <th style="padding: 8px 12px; font-size: 12px; color: #64748b; text-transform: uppercase;">Message</th>
-                    <th style="padding: 8px 12px; font-size: 12px; color: #64748b; text-transform: uppercase;">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for msg in recent_messages %}
-                <tr style="border-bottom: 1px solid #f1f5f9;">
-                    <td style="padding: 10px 12px; font-weight: 600; color: #1e293b;">{{ msg.name }}</td>
-                    <td style="padding: 10px 12px; color: #475569;">{{ msg.email }}</td>
-                    <td style="padding: 10px 12px; color: #64748b; max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ msg.message }}</td>
-                    <td style="padding: 10px 12px;">
-                        {% if msg.is_read %}
-                        <span style="background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600;">✓ Read</span>
-                        {% else %}
-                        <span style="background: #fef3c7; color: #92400e; padding: 3px 10px; border-radius: 10px; font-size: 12px; font-weight: 600;">● New</span>
-                        {% endif %}
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-    {% endif %}
-</div>
-{{ block.super }}
-{% endblock %} {% endcomment %}
