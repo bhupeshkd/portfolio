@@ -52,4 +52,7 @@ venv.bak/
 Thumbs.db
 
 # Env files
-.envdatadump.json
+.env
+
+# Local database dumps (contain user records and password hashes)
+datadump.json
